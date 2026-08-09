@@ -1,0 +1,16 @@
+<section class="panel">
+  <h2>Loans</h2>
+  <p>
+    <a routerLink="/loans/apply">Apply for a new loan</a>
+  </p>
+
+  <h3>Open an Existing Loan</h3>
+  <form [formGroup]="jumpForm" (ngSubmit)="openLoan()">
+    <label>
+      Loan ID
+      <input type="text" formControlName="loanId" placeholder="GUID" />
+    </label>
+
+    <button type="submit">View Loan</button>
+  </form>
+</section>

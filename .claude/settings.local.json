@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"console.log\\(require\\('zod/package.json'\\).version\\)\")",
+      "Bash(node -e \"console.log\\(require\\('express/package.json'\\).version\\)\")",
+      "Bash(node -e \"console.log\\(require\\('typescript/package.json'\\).version\\)\")",
+      "Bash(npx tsc *)",
+      "Bash(dotnet --version)",
+      "Bash(dotnet test *)",
+      "Bash(npm test *)",
+      "PowerShell(sqllocaldb info *)",
+      "PowerShell(sqlcmd *)",
+      "Bash(dotnet tool *)",
+      "Bash(dotnet ef *)",
+      "Bash(dotnet new *)",
+      "Bash(dotnet add *)",
+      "Bash(dotnet build *)",
+      "Bash(dotnet run *)",
+      "Bash(echo \"started with PID $!\")",
+      "Bash(curl -s -X POST http://localhost:5089/api/v1/members -H \"Content-Type: application/json\" -d '{\"firstName\":\"Test\",\"lastName\":\"Member\",\"nationalId\":\"T1234567890\",\"phoneNumber\":\"+254712340000\",\"email\":\"t123@example.com\",\"dateOfBirth\":\"1995-01-01\"}' -w \"\\\\nSTATUS:%{http_code}\\\\n\")",
+      "Bash(kill %1)",
+      "PowerShell(Stop-Process *)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(npm start *)",
+      "Bash(taskkill //F //IM SaccoCore.Api.exe)",
+      "Bash(taskkill //F //IM node.exe)"
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+<section class="panel">
+  <h2>Register Member</h2>
+
+  <form [formGroup]="registerForm" (ngSubmit)="register()">
+    <label>
+      First name
+      <input type="text" formControlName="firstName" />
+    </label>
+
+    <label>
+      Last name
+      <input type="text" formControlName="lastName" />
+    </label>
+
+    <label>
+      National ID
+      <input type="text" formControlName="nationalId" />
+    </label>
+
+    <label>
+      Phone number
+      <input type="tel" formControlName="phoneNumber" />
+    </label>
+
+    <label>
+      Email (optional)
+      <input type="email" formControlName="email" />
+    </label>
+
+    <label>
+      Date of birth
+      <input type="date" formControlName="dateOfBirth" />
+    </label>
+
+    <button type="submit" [disabled]="registering()">
+      {{ registering() ? 'Registering…' : 'Register Member' }}
+    </button>
+  </form>
+
+  @if (registeredMemberId()) {
+    <p class="success">Member registered. ID: {{ registeredMemberId() }}</p>
+  }
+
+  @if (registerErrors().length > 0) {
+    <ul class="errors">
+      @for (message of registerErrors(); track message) {
+        <li>{{ message }}</li>
+      }
+    </ul>
+  }
+</section>
+
+<section class="panel">
+  <h2>Find Member</h2>
+
+  <form [formGroup]="lookupForm" (ngSubmit)="lookup()">
+    <label>
+      Member ID
+      <input type="text" formControlName="memberId" placeholder="GUID" />
+    </label>
+
+    <button type="submit" [disabled]="lookingUp()">
+      {{ lookingUp() ? 'Searching…' : 'Find Member' }}
+    </button>
+  </form>
+
+  @if (lookupErrors().length > 0) {
+    <ul class="errors">
+      @for (message of lookupErrors(); track message) {
+        <li>{{ message }}</li>
+      }
+    </ul>
+  }
+
+  @if (foundMember(); as member) {
+    <dl class="detail">
+      <dt>Member Number</dt>
+      <dd>{{ member.memberNumber }}</dd>
+      <dt>Name</dt>
+      <dd>{{ member.firstName }} {{ member.lastName }}</dd>
+      <dt>Phone</dt>
+      <dd>{{ member.phoneNumber }}</dd>
+      <dt>Status</dt>
+      <dd>{{ member.status }}</dd>
+    </dl>
+  }
+</section>

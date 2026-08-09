@@ -1,0 +1,126 @@
+<section class="panel">
+  <h2>Loan {{ loanId }}</h2>
+
+  <h3>Amortization Schedule</h3>
+
+  @if (loadingSchedule()) {
+    <p>Loading schedule…</p>
+  }
+
+  @if (scheduleErrors().length > 0) {
+    <ul class="errors">
+      @for (message of scheduleErrors(); track message) {
+        <li>{{ message }}</li>
+      }
+    </ul>
+  }
+
+  @if (!loadingSchedule() && schedule().length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Due Date</th>
+          <th>Principal</th>
+          <th>Interest</th>
+          <th>Total</th>
+          <th>Outstanding</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (entry of schedule(); track entry.installmentNumber) {
+          <tr [class.paid]="entry.isPaid">
+            <td>{{ entry.installmentNumber }}</td>
+            <td>{{ entry.dueDate }}</td>
+            <td>{{ entry.principalDue | number: '1.2-2' }}</td>
+            <td>{{ entry.interestDue | number: '1.2-2' }}</td>
+            <td>{{ entry.totalDue | number: '1.2-2' }}</td>
+            <td>{{ entry.outstandingBalance | number: '1.2-2' }}</td>
+            <td>{{ entry.isPaid ? 'Paid' : 'Due' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  @if (!loadingSchedule() && schedule().length === 0 && scheduleErrors().length === 0) {
+    <p>No schedule yet - the loan may still be pending approval or disbursement.</p>
+  }
+</section>
+
+<section class="panel">
+  <h2>Approve / Reject</h2>
+
+  <form [formGroup]="approveForm" (ngSubmit)="submitApproval()">
+    <label>
+      Decision
+      <select formControlName="approved">
+        <option [ngValue]="true">Approve</option>
+        <option [ngValue]="false">Reject</option>
+      </select>
+    </label>
+
+    <label>
+      Comments
+      <textarea formControlName="comments" rows="3"></textarea>
+    </label>
+
+    <button type="submit" [disabled]="approving()">
+      {{ approving() ? 'Submitting…' : 'Submit Decision' }}
+    </button>
+  </form>
+
+  @if (approveSuccess()) {
+    <p class="success">Decision recorded.</p>
+  }
+
+  @if (approveErrors().length > 0) {
+    <ul class="errors">
+      @for (message of approveErrors(); track message) {
+        <li>{{ message }}</li>
+      }
+    </ul>
+  }
+</section>
+
+<section class="panel">
+  <h2>Post a Repayment</h2>
+
+  <form [formGroup]="repaymentForm" (ngSubmit)="submitRepayment()">
+    <label>
+      Amount
+      <input type="number" formControlName="amount" min="1" />
+    </label>
+
+    <label>
+      Channel
+      <select formControlName="channel">
+        @for (channel of paymentChannels; track channel) {
+          <option [ngValue]="channel">{{ channel }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Reference (optional)
+      <input type="text" formControlName="reference" />
+    </label>
+
+    <button type="submit" [disabled]="postingRepayment()">
+      {{ postingRepayment() ? 'Posting…' : 'Post Repayment' }}
+    </button>
+  </form>
+
+  @if (repaymentSuccess()) {
+    <p class="success">Repayment posted.</p>
+  }
+
+  @if (repaymentErrors().length > 0) {
+    <ul class="errors">
+      @for (message of repaymentErrors(); track message) {
+        <li>{{ message }}</li>
+      }
+    </ul>
+  }
+</section>

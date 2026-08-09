@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:SaccoCore.Mobile.ViewModels"
+             x:DataType="viewmodels:MpesaRepaymentViewModel"
+             x:Class="SaccoCore.Mobile.Views.MpesaRepaymentPage"
+             Title="M-Pesa Repayment">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label Text="Loan ID" />
+            <Entry Text="{Binding LoanId}" Placeholder="GUID" />
+
+            <Label Text="Phone Number" />
+            <Entry Text="{Binding PhoneNumber}" Keyboard="Telephone" Placeholder="2547XXXXXXXX" />
+
+            <Label Text="Amount" />
+            <Entry Text="{Binding Amount}" Keyboard="Numeric" />
+
+            <Button Text="Send Payment Prompt"
+                    Command="{Binding SendStkPushCommand}"
+                    IsEnabled="{Binding IsNotBusy}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+            <Label Text="{Binding ErrorMessage}" TextColor="Red" IsVisible="{Binding HasError}" />
+            <Label Text="{Binding StatusMessage}" TextColor="Green" IsVisible="{Binding HasStatus}" />
+
+            <BoxView HeightRequest="1" Color="LightGray" Margin="0,10" IsVisible="{Binding StkPushSent}" />
+
+            <VerticalStackLayout Spacing="14" IsVisible="{Binding StkPushSent}">
+                <Label Text="Confirm Payment" FontAttributes="Bold" />
+                <Label Text="Enter the M-Pesa receipt number from your confirmation SMS to record the repayment." FontSize="12" />
+
+                <Label Text="M-Pesa Receipt Number" />
+                <Entry Text="{Binding MpesaReceiptNumber}" />
+
+                <Button Text="Confirm Payment"
+                        Command="{Binding ConfirmRepaymentCommand}"
+                        IsEnabled="{Binding IsNotConfirming}" />
+
+                <ActivityIndicator IsRunning="{Binding Confirming}" IsVisible="{Binding Confirming}" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

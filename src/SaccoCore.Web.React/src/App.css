@@ -1,0 +1,239 @@
+.nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--gridline);
+}
+
+.nav-bar nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-bar nav a {
+  padding: 0.4rem 0.7rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.nav-bar nav a:hover {
+  background: var(--page-plane);
+}
+
+.nav-bar nav a.active {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+main {
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.panel {
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--gridline);
+  border-radius: 8px;
+  text-align: left;
+}
+
+.panel h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.panel h3 a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.panel__caption {
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+}
+
+.kpi-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 180px;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--gridline);
+  border-radius: 8px;
+  text-align: left;
+}
+
+.stat-tile__label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.stat-tile__value {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-tile__caption {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.par-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.par-meter__header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.par-meter__value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.par-meter__tier {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.par-meter__track {
+  height: 12px;
+  background: var(--gridline);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.par-meter__fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+.par-meter__scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.data-table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.data-table caption {
+  text-align: left;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--gridline);
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-variant-numeric: normal;
+}
+
+.inline-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.inline-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.inline-form input {
+  padding: 0.5rem 0.65rem;
+  font-size: 1rem;
+  border: 1px solid var(--baseline);
+  border-radius: 4px;
+}
+
+.inline-form button {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.inline-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.state {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  list-style-position: inside;
+}
+
+.state--loading {
+  color: var(--text-muted);
+}
+
+.state--error {
+  color: #991b1b;
+  background: #fee2e2;
+}

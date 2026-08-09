@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:SaccoCore.Mobile.ViewModels"
+             x:DataType="viewmodels:MemberBalanceViewModel"
+             x:Class="SaccoCore.Mobile.Views.MemberBalancePage"
+             Title="My Balance">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="Member ID" />
+            <Entry Text="{Binding MemberIdInput}" Placeholder="GUID" />
+
+            <Button Text="Check Balance" Command="{Binding LoadCommand}" IsEnabled="{Binding IsNotBusy}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+            <Label Text="{Binding ErrorMessage}" TextColor="Red" IsVisible="{Binding HasError}" />
+
+            <BoxView HeightRequest="1" Color="LightGray" IsVisible="{Binding HasBalance}" />
+
+            <Label Text="Share Balance" FontAttributes="Bold" IsVisible="{Binding HasBalance}" />
+            <Label Text="{Binding Balance.ShareBalance, StringFormat='{0:C2}'}" IsVisible="{Binding HasBalance}" />
+
+            <Label Text="Savings Balance" FontAttributes="Bold" IsVisible="{Binding HasBalance}" />
+            <Label Text="{Binding Balance.SavingsBalance, StringFormat='{0:C2}'}" IsVisible="{Binding HasBalance}" />
+
+            <Label Text="Outstanding Loan Balance" FontAttributes="Bold" IsVisible="{Binding HasBalance}" />
+            <Label Text="{Binding Balance.OutstandingLoanBalance, StringFormat='{0:C2}'}" IsVisible="{Binding HasBalance}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

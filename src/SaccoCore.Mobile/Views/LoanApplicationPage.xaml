@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:SaccoCore.Mobile.ViewModels"
+             x:DataType="viewmodels:LoanApplicationViewModel"
+             x:Class="SaccoCore.Mobile.Views.LoanApplicationPage"
+             Title="Apply for a Loan">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label Text="Member ID" />
+            <Entry Text="{Binding MemberId}" Placeholder="GUID" />
+
+            <Label Text="Loan Product ID" />
+            <Entry Text="{Binding LoanProductId}" Placeholder="GUID" />
+
+            <Label Text="Principal Amount" />
+            <Entry Text="{Binding PrincipalAmount}" Keyboard="Numeric" />
+
+            <Label Text="Term (months)" />
+            <Entry Text="{Binding TermMonths}" Keyboard="Numeric" />
+
+            <Label Text="Guarantors" FontAttributes="Bold" Margin="0,10,0,0" />
+            <Label Text="Leave a slot blank if you have fewer than three guarantors." FontSize="12" />
+
+            <Label Text="Guarantor 1 - Member ID" />
+            <Entry Text="{Binding Guarantor1MemberId}" Placeholder="GUID" />
+            <Label Text="Guarantor 1 - Guaranteed Amount" />
+            <Entry Text="{Binding Guarantor1Amount}" Keyboard="Numeric" />
+
+            <Label Text="Guarantor 2 - Member ID" />
+            <Entry Text="{Binding Guarantor2MemberId}" Placeholder="GUID" />
+            <Label Text="Guarantor 2 - Guaranteed Amount" />
+            <Entry Text="{Binding Guarantor2Amount}" Keyboard="Numeric" />
+
+            <Label Text="Guarantor 3 - Member ID" />
+            <Entry Text="{Binding Guarantor3MemberId}" Placeholder="GUID" />
+            <Label Text="Guarantor 3 - Guaranteed Amount" />
+            <Entry Text="{Binding Guarantor3Amount}" Keyboard="Numeric" />
+
+            <Button Text="Submit Application"
+                    Command="{Binding SubmitCommand}"
+                    IsEnabled="{Binding IsNotBusy}"
+                    Margin="0,10,0,0" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+            <Label Text="{Binding ErrorMessage}" TextColor="Red" IsVisible="{Binding HasError}" />
+            <Label Text="{Binding SuccessMessage}" TextColor="Green" IsVisible="{Binding HasSuccess}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

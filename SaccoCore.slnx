@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SaccoCore.Api/SaccoCore.Api.csproj" />
+    <Project Path="src/SaccoCore.Api.Tests/SaccoCore.Api.Tests.csproj" />
+    <Project Path="src/SaccoCore.Application/SaccoCore.Application.csproj" />
+    <Project Path="src/SaccoCore.Domain/SaccoCore.Domain.csproj" />
+    <Project Path="src/SaccoCore.Infrastructure/SaccoCore.Infrastructure.csproj" />
+    <Project Path="src/SaccoCore.Mobile/SaccoCore.Mobile.csproj" />
+  </Folder>
+</Solution>

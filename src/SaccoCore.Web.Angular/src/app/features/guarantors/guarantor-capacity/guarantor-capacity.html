@@ -1,0 +1,39 @@
+<section class="panel">
+  <h2>Guarantor Capacity</h2>
+  <p>AvailableGuaranteeCapacity = (Shares &times; GuarantorMultiplier) &minus; SUM(ActiveGuaranteedAmounts)</p>
+
+  <form [formGroup]="form" (ngSubmit)="check()">
+    <label>
+      Member ID
+      <input type="text" formControlName="memberId" placeholder="GUID" />
+    </label>
+
+    <label>
+      Loan Product ID
+      <input type="text" formControlName="loanProductId" placeholder="GUID" />
+    </label>
+
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Checking…' : 'Check Capacity' }}
+    </button>
+  </form>
+
+  @if (errors().length > 0) {
+    <ul class="errors">
+      @for (message of errors(); track message) {
+        <li>{{ message }}</li>
+      }
+    </ul>
+  }
+
+  @if (result(); as capacity) {
+    <dl class="detail">
+      <dt>Total Capacity</dt>
+      <dd>{{ capacity.totalCapacity | number: '1.2-2' }}</dd>
+      <dt>Committed Amount</dt>
+      <dd>{{ capacity.committedAmount | number: '1.2-2' }}</dd>
+      <dt>Available Capacity</dt>
+      <dd>{{ capacity.availableCapacity | number: '1.2-2' }}</dd>
+    </dl>
+  }
+</section>

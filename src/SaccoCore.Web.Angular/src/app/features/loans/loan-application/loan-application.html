@@ -1,0 +1,61 @@
+<section class="panel">
+  <h2>Apply for a Loan</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Member ID
+      <input type="text" formControlName="memberId" placeholder="GUID" />
+    </label>
+
+    <label>
+      Loan Product ID
+      <input type="text" formControlName="loanProductId" placeholder="GUID" />
+    </label>
+
+    <label>
+      Principal Amount
+      <input type="number" formControlName="principalAmount" min="1" />
+    </label>
+
+    <label>
+      Term (months)
+      <input type="number" formControlName="termMonths" min="1" />
+    </label>
+
+    <fieldset formArrayName="guarantors">
+      <legend>Guarantors</legend>
+
+      @for (guarantor of guarantors.controls; track guarantor; let i = $index) {
+        <div class="guarantor-row" [formGroupName]="i">
+          <label>
+            Guarantor Member ID
+            <input type="text" formControlName="memberId" placeholder="GUID" />
+          </label>
+
+          <label>
+            Guaranteed Amount
+            <input type="number" formControlName="guaranteedAmount" min="1" />
+          </label>
+
+          <button type="button" class="secondary" (click)="removeGuarantor(i)" [disabled]="guarantors.length <= 1">
+            Remove
+          </button>
+        </div>
+      }
+
+      <button type="button" class="secondary" (click)="addGuarantor()">Add Guarantor</button>
+    </fieldset>
+
+    <button type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Submitting…' : 'Submit Application' }}
+    </button>
+  </form>
+
+  @if (errors().length > 0) {
+    <ul class="errors">
+      @for (message of errors(); track message) {
+        <li>{{ message }}</li>
+      }
+    </ul>
+  }
+</section>
